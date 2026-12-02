@@ -1,4 +1,4 @@
-"""Pruebas con los números del Problema 1 del examen (6 discos de 10 TB, 200 MB/s)."""
+"""Pruebas con los numeros del Problema 1 del examen (6 discos de 10 TB, 200 MB/s)."""
 
 import sys
 import unittest

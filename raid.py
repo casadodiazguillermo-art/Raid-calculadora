@@ -1,9 +1,9 @@
 """Calculadora de RAID.
 
 Responde a las dos preguntas del Problema 1 del examen:
-  * ¿Cuánto cabe?      -> TB útiles según el nivel de RAID.
-  * ¿Cuánto aguanta?   -> discos rotos que soporta con seguridad,
-                          y cuántas horas tarda en rehacerse un disco.
+  * Cuanto cabe?      -> TB utiles segun el nivel de RAID.
+  * Cuanto aguanta?   -> discos rotos que soporta con seguridad,
+                          y cuantas horas tarda en rehacerse un disco.
 
 Equivalencias del examen: 1 TB = 1.000.000 MB y 1 hora = 3.600 s.
 
@@ -17,7 +17,7 @@ import argparse
 MB_POR_TB = 1_000_000
 SEGUNDOS_POR_HORA = 3_600
 
-# nivel -> (descripción corta, mínimo de discos)
+# nivel -> (descripcion corta, minimo de discos)
 NIVELES = {
     0: ("repartidos, sin copia", 2),
     1: ("todos en espejo", 2),
@@ -28,14 +28,14 @@ NIVELES = {
 
 
 def comprobar(nivel: int, discos: int) -> None:
-    """Lanza ValueError si la combinación nivel/discos no tiene sentido."""
+    """Lanza ValueError si la combinacion nivel/discos no tiene sentido."""
     if nivel not in NIVELES:
         raise ValueError(f"Nivel de RAID no soportado: {nivel}. Usa uno de {sorted(NIVELES)}")
     minimo = NIVELES[nivel][1]
     if discos < minimo:
         raise ValueError(f"RAID {nivel} necesita al menos {minimo} discos (hay {discos})")
     if nivel == 10 and discos % 2 != 0:
-        raise ValueError("RAID 10 necesita un número par de discos")
+        raise ValueError("RAID 10 necesita un numero par de discos")
 
 
 def capacidad_util(nivel: int, discos: int, tamano_tb: float) -> float:
@@ -79,7 +79,7 @@ def roturas_maximas(nivel: int, discos: int) -> int:
 
 
 def horas_reconstruccion(tamano_tb: float, velocidad_mb_s: float) -> float:
-    """Horas mínimas para reescribir un disco entero a una velocidad dada."""
+    """Horas minimas para reescribir un disco entero a una velocidad dada."""
     if velocidad_mb_s <= 0:
         raise ValueError("La velocidad tiene que ser mayor que 0")
     segundos = tamano_tb * MB_POR_TB / velocidad_mb_s
@@ -87,7 +87,7 @@ def horas_reconstruccion(tamano_tb: float, velocidad_mb_s: float) -> float:
 
 
 def _num(x: float) -> str:
-    """Formato español: 13.9 -> '13,9'; 10.0 -> '10'; 10000000 -> '10.000.000'."""
+    """Formato espanol: 13.9 -> '13,9'; 10.0 -> '10'; 10000000 -> '10.000.000'."""
     if float(x).is_integer():
         return f"{int(x):,}".replace(",", ".")
     entero, dec = f"{x:,.1f}".split(".")
@@ -97,7 +97,7 @@ def _num(x: float) -> str:
 def informe(discos: int, tamano_tb: float, velocidad_mb_s: float, niveles=None) -> str:
     niveles = niveles or [0, 5, 6, 10]
     lineas = [f"RAID con {discos} discos de {_num(tamano_tb)} TB", ""]
-    cab = f"{'Nivel':<10}{'Cuenta':<18}{'TB útiles':>10}{'Aguanta seguro':>16}{'Máximo':>8}"
+    cab = f"{'Nivel':<10}{'Cuenta':<18}{'TB utiles':>10}{'Aguanta seguro':>16}{'Maximo':>8}"
     lineas += [cab, "-" * len(cab)]
     for n in niveles:
         try:
@@ -117,17 +117,17 @@ def informe(discos: int, tamano_tb: float, velocidad_mb_s: float, niveles=None) 
         "",
         f"Reconstruir un disco de {_num(tamano_tb)} TB a {_num(velocidad_mb_s)} MB/s:",
         f"  Paso 1 - misma unidad: {_num(tamano_tb)} TB = {_num(mb)} MB",
-        f"  Paso 2 - tamaño / velocidad: {_num(mb)} / {_num(velocidad_mb_s)} = {_num(seg)} s",
+        f"  Paso 2 - tamano / velocidad: {_num(mb)} / {_num(velocidad_mb_s)} = {_num(seg)} s",
         f"  Paso 3 - a horas: {_num(seg)} / 3.600 = {_num(horas)} horas",
         "",
-        "Mientras se reconstruye, RAID 5 no aguanta otra rotura; RAID 6 sí (segunda suma).",
+        "Mientras se reconstruye, RAID 5 no aguanta otra rotura; RAID 6 si (segunda suma).",
     ]
     return "\n".join(lineas)
 
 
 def main(argv=None) -> None:
     p = argparse.ArgumentParser(description="Calculadora de capacidad y tolerancia de RAID")
-    p.add_argument("--discos", type=int, default=6, help="número de discos (por defecto 6)")
+    p.add_argument("--discos", type=int, default=6, help="numero de discos (por defecto 6)")
     p.add_argument("--tamano", type=float, default=10, help="TB de cada disco (por defecto 10)")
     p.add_argument("--velocidad", type=float, default=200, help="MB/s al reconstruir (por defecto 200)")
     p.add_argument("--nivel", type=int, action="append", choices=sorted(NIVELES),
