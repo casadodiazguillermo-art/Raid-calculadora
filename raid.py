@@ -56,11 +56,11 @@ def cuenta_capacidad(nivel: int, discos: int, tamano_tb: float) -> str:
     """La cuenta escrita, tal como se pide en el examen."""
     t = _num(tamano_tb)
     return {
-        0: f"{discos} × {t}",
+        0: f"{discos} x {t}",
         1: f"{t} (todos iguales)",
-        5: f"({discos} − 1) × {t}",
-        6: f"({discos} − 2) × {t}",
-        10: f"{discos} × {t} ÷ 2",
+        5: f"({discos} - 1) x {t}",
+        6: f"({discos} - 2) x {t}",
+        10: f"{discos} x {t} / 2",
     }[nivel]
 
 
@@ -116,9 +116,9 @@ def informe(discos: int, tamano_tb: float, velocidad_mb_s: float, niveles=None) 
     lineas += [
         "",
         f"Reconstruir un disco de {_num(tamano_tb)} TB a {_num(velocidad_mb_s)} MB/s:",
-        f"  Paso 1 · misma unidad: {_num(tamano_tb)} TB = {_num(mb)} MB",
-        f"  Paso 2 · tamaño ÷ velocidad: {_num(mb)} ÷ {_num(velocidad_mb_s)} = {_num(seg)} s",
-        f"  Paso 3 · a horas: {_num(seg)} ÷ 3.600 = {_num(horas)} horas",
+        f"  Paso 1 - misma unidad: {_num(tamano_tb)} TB = {_num(mb)} MB",
+        f"  Paso 2 - tamaño / velocidad: {_num(mb)} / {_num(velocidad_mb_s)} = {_num(seg)} s",
+        f"  Paso 3 - a horas: {_num(seg)} / 3.600 = {_num(horas)} horas",
         "",
         "Mientras se reconstruye, RAID 5 no aguanta otra rotura; RAID 6 sí (segunda suma).",
     ]

@@ -28,7 +28,7 @@ class TablaDelExamen(unittest.TestCase):
 
 class Reconstruccion(unittest.TestCase):
     def test_diez_tb_a_200_mb_s_son_unas_14_horas(self):
-        # 10.000.000 MB ÷ 200 = 50.000 s ÷ 3.600 = 13,9 h
+        # 10.000.000 MB / 200 = 50.000 s / 3.600 = 13,9 h
         self.assertAlmostEqual(raid.horas_reconstruccion(10, 200), 13.89, places=2)
 
     def test_velocidad_cero_no_vale(self):
