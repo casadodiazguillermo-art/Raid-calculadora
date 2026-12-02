@@ -74,3 +74,8 @@ raid-calculadora/
 ```
 
 Equivalencias usadas (las del examen): 1 TB = 1.000 GB = 1.000.000 MB y 1 hora = 3.600 segundos.
+
+## Autor
+
+**Guillermo Casado Diaz**, estudiante de Herramientas de Almacenamiento Big Data (2026-27)  
+[LinkedIn](https://www.linkedin.com/in/guillermocasadodiaz)
