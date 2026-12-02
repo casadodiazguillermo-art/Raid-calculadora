@@ -1,5 +1,7 @@
 # raid-calculadora
 
+[![Pruebas](https://github.com/casadodiazguillermo-art/Raid-calculadora/actions/workflows/tests.yml/badge.svg)](https://github.com/casadodiazguillermo-art/Raid-calculadora/actions/workflows/tests.yml)
+
 Calculadora en Python para el **Problema 1: ¿Cuánto cabe y cuánto aguanta?** del modelo de examen de *Herramientas de Almacenamiento Big Data* (2026-27).
 
 Dado un número de discos, su tamaño y la velocidad de escritura, calcula:
@@ -7,6 +9,14 @@ Dado un número de discos, su tamaño y la velocidad de escritura, calcula:
 - los **TB útiles** de cada nivel de RAID;
 - los **discos rotos que aguanta** con seguridad (y en el mejor caso);
 - las **horas que tarda en rehacerse** un disco roto, con la cuenta escrita paso a paso.
+
+## Enunciado
+
+Una oficina compra un NAS con **6 discos de 10 TB**.
+
+- **a)** Para RAID 0, RAID 5, RAID 6 y RAID 10, ¿cuántos TB útiles quedan y cuántos discos rotos aguanta con seguridad?
+- **b)** Se rompe un disco. Rehacerlo exige escribir 10 TB a 200 MB/s. ¿Cuántas horas tarda, como mínimo?
+- **c)** ¿Por qué con discos tan grandes se prefiere RAID 6 a RAID 5?
 
 ## Un poco de teoría
 
@@ -28,7 +38,7 @@ Con `n` discos de `d` TB cada uno:
 
 ## Cómo usarlo
 
-Necesitas Python 3.9 o superior. No hay que instalar nada más.
+Necesitas Python 3.10 o superior. No hay que instalar nada más.
 
 ```bash
 python raid.py
@@ -68,17 +78,25 @@ Las pruebas comprueban que el programa da los mismos resultados que la solución
 python -m unittest discover -s tests -v
 ```
 
+GitHub Actions las ejecuta automáticamente cada vez que se sube un cambio, con Python 3.10 y 3.13. La insignia de arriba muestra el resultado de la última ejecución.
+
 ## Estructura
 
 - `raid.py`: funciones de cálculo y programa de línea de comandos.
 - `tests/test_raid.py`: pruebas con los números del examen.
+- `.github/workflows/tests.yml`: ejecución automática de las pruebas en GitHub.
 - `requirements.txt`: vacío, porque solo usa la librería estándar.
+- `LICENSE`: licencia MIT.
 - `README.md`: este documento.
 
 Equivalencias usadas (las del examen): 1 TB = 1.000 GB = 1.000.000 MB y 1 hora = 3.600 segundos.
 
+## Licencia
+
+Este proyecto se distribuye bajo la licencia MIT. Consulta el fichero [LICENSE](LICENSE).
+
 ## Autor
 
-**Guillermo Casado Diaz**, estudiante de Herramientas de Almacenamiento Big Data (2026-27)
+**Guillermo Casado Díaz**, estudiante de Herramientas de Almacenamiento Big Data (2026-27)
 
 [LinkedIn](https://www.linkedin.com/in/guillermocasadodiaz)
